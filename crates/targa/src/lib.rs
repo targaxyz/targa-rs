@@ -9,7 +9,9 @@
 //! | [`contacts`] | `contacts` (default) | Phone numbers, emails and messenger handles, also written to get past a filter. |
 //! | [`links`] | `links` (default) | Links, also hidden and disguised ones, and the app they lead to. |
 //! | [`lookalike`] | `lookalike` (default) | Names, usernames and domains that copy the ones you protect. |
-//! | [`profile`] | `profile` (default) | All of the above on a user profile, plus scam wording and a risk level. |
+//! | [`wording`] | `wording` (default) | The wording of scams in ten categories and five languages: investment, job, romance, giveaway, marketplace, impersonation, phishing, adult, account sales, extortion. |
+//! | [`payments`] | `payments` (default) | Payment details: crypto addresses checked by checksum, recovery phrases, payment handles and links, gift-card requests, IBANs, card numbers, requests for bank details. |
+//! | [`profile`] | `profile` (default) | All of the above on a user profile, and a risk level. |
 //! | `qr` | `qr` (off) | QR codes in images, and in profile pictures. Needs Rust 1.85.1. |
 //!
 //! [`scan`] runs the text tools on a message in one call:
@@ -68,6 +70,16 @@ pub use targa_links as links;
 #[cfg(feature = "lookalike")]
 pub use targa_lookalike as lookalike;
 
+/// Find the wording of scams and abuse: the
+/// [targa-wording](https://docs.rs/targa-wording) crate.
+#[cfg(feature = "wording")]
+pub use targa_wording as wording;
+
+/// Find payment details: the
+/// [targa-payments](https://docs.rs/targa-payments) crate.
+#[cfg(feature = "payments")]
+pub use targa_payments as payments;
+
 /// Read QR codes in images: the [targa-qr](https://docs.rs/targa-qr) crate.
 #[cfg(feature = "qr")]
 pub use targa_qr as qr;
@@ -108,6 +120,8 @@ pub fn scan_profile(profile: &Profile, options: &ScanOptions) -> ProfileReport {
         .disguise(options.unmask)
         .contacts(options.contacts)
         .links(options.links)
+        .wording(options.wording)
+        .payments(options.payments)
         .min_confidence(options.min_confidence);
     #[cfg(feature = "lookalike")]
     if let (true, Some(protected)) = (options.lookalike, &options.protected) {
@@ -123,6 +137,8 @@ pub fn scan_profile(profile: &Profile, options: &ScanOptions) -> ProfileReport {
     feature = "contacts",
     feature = "links",
     feature = "lookalike",
+    feature = "wording",
+    feature = "payments",
     feature = "profile"
 ))]
 #[doc = include_str!("../README.md")]

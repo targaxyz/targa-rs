@@ -13,6 +13,8 @@ Each tool has its own repository:
 [targa-contacts-rs](https://github.com/targaxyz/targa-contacts-rs),
 [targa-links-rs](https://github.com/targaxyz/targa-links-rs),
 [targa-lookalike-rs](https://github.com/targaxyz/targa-lookalike-rs),
+[targa-wording-rs](https://github.com/targaxyz/targa-wording-rs),
+[targa-payments-rs](https://github.com/targaxyz/targa-payments-rs),
 [targa-qr-rs](https://github.com/targaxyz/targa-qr-rs),
 [targa-profile-rs](https://github.com/targaxyz/targa-profile-rs).
 

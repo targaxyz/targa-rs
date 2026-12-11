@@ -49,9 +49,15 @@ fn switches_and_floor() {
     let none = ScanOptions::new()
         .unmask(false)
         .contacts(false)
-        .links(false);
+        .links(false)
+        .wording(false)
+        .payments(false);
     assert!(scan_with(text, &none).is_empty());
-    let only_links = ScanOptions::new().unmask(false).contacts(false);
+    let only_links = ScanOptions::new()
+        .unmask(false)
+        .contacts(false)
+        .wording(false)
+        .payments(false);
     assert!(scan_with(text, &only_links)
         .iter()
         .all(|f| f.kind == Kind::Link));
@@ -136,4 +142,37 @@ fn findings_serialize() {
 #[test]
 fn qr_is_there() {
     assert!(targa::qr::scan(b"not an image").is_err());
+}
+
+#[cfg(all(feature = "wording", feature = "payments"))]
+#[test]
+fn wording_and_payments() {
+    let text = "Guaranteed 30% weekly profit! Deposit USDT to TJCnKsPa7y5okkXvQAidZBzqx3QyQ6sxMW or Zelle 646-555-0177";
+    let options = ScanOptions::new().protected(Protected::new(["binance"]));
+    let found = scan_with(text, &options);
+    let wording = found.iter().find(|f| f.kind == Kind::Wording).unwrap();
+    assert_eq!(wording.label, "investment");
+    assert_eq!(wording.confidence, Confidence::High);
+    let tron = found.iter().find(|f| f.label == "payment_tron").unwrap();
+    assert_eq!(tron.kind, Kind::Contact);
+    assert_eq!(tron.value, "TJCnKsPa7y5okkXvQAidZBzqx3QyQ6sxMW");
+    // The Zelle number is one finding, the payment detail, not also a phone.
+    assert!(found.iter().any(|f| f.label == "payment_zelle"));
+    assert!(found.iter().all(|f| f.label != "phone"));
+    // Payment details are never look-alikes.
+    assert!(found.iter().all(|f| f.kind != Kind::Lookalike));
+
+    let off = ScanOptions::new().wording(false).payments(false);
+    let found = scan_with(text, &off);
+    assert!(found
+        .iter()
+        .all(|f| f.kind != Kind::Wording && !f.label.starts_with("payment_")));
+    assert!(found.iter().any(|f| f.label == "phone"));
+}
+
+#[cfg(all(feature = "wording", feature = "payments"))]
+#[test]
+fn modules_are_reexported() {
+    assert_eq!(targa::wording::CATEGORIES.len(), 10);
+    assert!(targa::payments::labels().contains(&"payment_iban"));
 }

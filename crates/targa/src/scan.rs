@@ -97,6 +97,10 @@ pub struct ScanOptions {
     /// Check handles, @mentions, email domains and link hosts against
     /// [`ScanOptions::protected`].
     pub lookalike: bool,
+    /// Report scam wording.
+    pub wording: bool,
+    /// Report payment details.
+    pub payments: bool,
     /// Leave out findings below this confidence. `Low` by default, which
     /// reports everything.
     pub min_confidence: Confidence,
@@ -115,6 +119,8 @@ impl Default for ScanOptions {
             contacts: true,
             links: true,
             lookalike: true,
+            wording: true,
+            payments: true,
             min_confidence: Confidence::Low,
             allow: AllowList::default(),
             #[cfg(feature = "lookalike")]
@@ -180,6 +186,30 @@ impl ScanOptions {
     #[must_use]
     pub fn lookalike(mut self, on: bool) -> Self {
         self.lookalike = on;
+        self
+    }
+
+    /// Turns scam-wording findings on or off.
+    ///
+    /// ```
+    /// let options = targa::ScanOptions::new().wording(false);
+    /// assert!(!options.wording);
+    /// ```
+    #[must_use]
+    pub fn wording(mut self, on: bool) -> Self {
+        self.wording = on;
+        self
+    }
+
+    /// Turns payment-detail findings on or off.
+    ///
+    /// ```
+    /// let options = targa::ScanOptions::new().payments(false);
+    /// assert!(!options.payments);
+    /// ```
+    #[must_use]
+    pub fn payments(mut self, on: bool) -> Self {
+        self.payments = on;
         self
     }
 
@@ -251,10 +281,16 @@ pub fn scan(text: &str) -> Vec<Finding> {
 ///    back on the original with `Unmasked::original_span` and gets the
 ///    reason `found_after_unmasking`. One found in both is reported once,
 ///    from the original text, with the reasons of both.
-/// 3. **lookalike**, when [`ScanOptions::protected`] is set: @mentions and
+/// 3. **payments**: payment details, as [`Kind::Contact`] findings with a
+///    `payment_` label. A contact that overlaps one is dropped: the payment
+///    detail says more.
+/// 4. **wording**: scam wording, as [`Kind::Wording`] findings with the
+///    category as label.
+/// 5. **lookalike**, when [`ScanOptions::protected`] is set: @mentions and
 ///    messenger handles are checked as usernames, link hosts and email
-///    domains as domains. Each finding has the span of what it checked.
-/// 4. Findings under [`ScanOptions::min_confidence`] are dropped, and the
+///    domains as domains. Payment details are not checked. Each finding has
+///    the span of what it checked.
+/// 6. Findings under [`ScanOptions::min_confidence`] are dropped, and the
 ///    rest are sorted by span, start then end; findings at the same place
 ///    keep the order above.
 ///
@@ -282,7 +318,9 @@ pub fn scan(text: &str) -> Vec<Finding> {
         feature = "unmask",
         feature = "contacts",
         feature = "links",
-        feature = "lookalike"
+        feature = "lookalike",
+        feature = "wording",
+        feature = "payments"
     )),
     allow(unused_variables)
 )]
@@ -334,6 +372,26 @@ pub fn scan_with(text: &str, options: &ScanOptions) -> Vec<Finding> {
                     .is_some_and(|h| options.allow.allows_handle(&h))
         });
         found.extend(links);
+    }
+
+    #[cfg(feature = "payments")]
+    if options.payments {
+        let payments = targa_payments::find(text);
+        // A payment detail says more than the contact it may also be (the
+        // email of a PayPal account, the phone of a Zelle one).
+        found.retain(|f| {
+            f.kind != Kind::Contact
+                || !payments.iter().any(|p| match (f.span, p.span) {
+                    (Some(a), Some(b)) => a.start < b.end && b.start < a.end,
+                    _ => false,
+                })
+        });
+        found.extend(payments);
+    }
+
+    #[cfg(feature = "wording")]
+    if options.wording {
+        found.extend(targa_wording::find(text));
     }
 
     #[cfg(feature = "lookalike")]
@@ -451,6 +509,8 @@ fn lookalikes(
                 }
             }
             (Kind::Contact, "phone") => {}
+            // A wallet or a card number is not a name.
+            (Kind::Contact, label) if label.starts_with("payment_") => {}
             (Kind::Contact, _) if !finding.value.is_empty() => {
                 checks.push((span, false, finding.value.clone()));
             }

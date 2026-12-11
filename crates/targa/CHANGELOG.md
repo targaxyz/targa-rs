@@ -6,6 +6,26 @@ All notable changes to this crate are documented here. The format is based on
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-11
+
+### Added
+
+- `wording` feature (on by default): `targa::wording`, the
+  [targa-wording](https://github.com/targaxyz/targa-wording-rs) crate, and
+  scam wording in `scan` (`Kind::Wording`).
+- `payments` feature (on by default): `targa::payments`, the
+  [targa-payments](https://github.com/targaxyz/targa-payments-rs) crate, and
+  payment details in `scan` (`Kind::Contact`, `payment_*` labels). A
+  contact that overlaps a payment detail is dropped; payment details are
+  not checked as look-alikes.
+- `ScanOptions::wording` and `ScanOptions::payments`, also passed to
+  `scan_profile`.
+
+### Changed
+
+- `profile` is targa-profile 0.2.0: wording from targa-wording in ten
+  categories, payment details, a revised risk rule.
+
 ## [0.1.1] - 2026-12-11
 
 ### Changed

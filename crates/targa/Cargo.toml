@@ -1,7 +1,7 @@
 [package]
 name = "targa"
-version = "0.1.1"
-description = "The Targa toolkit against spam, scams and abuse in one dependency: disguised text, off-platform contacts, hidden links, look-alike names, QR codes and scam profiles, for chat apps, dating apps, job boards and marketplaces."
+version = "0.2.0"
+description = "The Targa toolkit against spam, scams and abuse in one dependency: disguised text, off-platform contacts, hidden links, look-alike names, scam wording, payment details, QR codes and scam profiles, for chat apps, dating apps, job boards and marketplaces."
 readme = "README.md"
 keywords = ["spam", "scam", "moderation", "trust-safety", "abuse"]
 categories = ["text-processing"]
@@ -16,12 +16,14 @@ authors.workspace = true
 include = ["/src", "/tests", "/examples", "/README.md", "/CHANGELOG.md", "/LICENSE"]
 
 [features]
-default = ["unmask", "contacts", "links", "lookalike", "profile"]
+default = ["unmask", "contacts", "links", "lookalike", "wording", "payments", "profile"]
 # One feature per tool, named after it.
 unmask = ["dep:targa-unmask"]
 contacts = ["dep:targa-contacts"]
 links = ["dep:targa-links"]
 lookalike = ["dep:targa-lookalike"]
+wording = ["dep:targa-wording"]
+payments = ["dep:targa-payments"]
 profile = ["dep:targa-profile"]
 # Off by default: brings image decoding and needs Rust 1.85.1.
 qr = ["dep:targa-qr", "targa-profile?/qr"]
@@ -32,6 +34,8 @@ serde = [
     "targa-contacts?/serde",
     "targa-links?/serde",
     "targa-lookalike?/serde",
+    "targa-wording?/serde",
+    "targa-payments?/serde",
     "targa-qr?/serde",
     "targa-profile?/serde",
 ]
@@ -42,8 +46,10 @@ targa-unmask = { version = "0.2", optional = true }
 targa-contacts = { version = "0.1", optional = true }
 targa-links = { version = "0.2", optional = true }
 targa-lookalike = { version = "0.3", optional = true }
+targa-wording = { version = "0.1", path = "../../../targa-wording-rs", optional = true }
+targa-payments = { version = "0.1", path = "../../../targa-payments-rs", optional = true }
 targa-qr = { version = "0.1", optional = true }
-targa-profile = { version = "0.1", optional = true }
+targa-profile = { version = "0.2", path = "../../../targa-profile-rs", optional = true }
 
 [dev-dependencies]
 serde_json = "1"
