@@ -625,6 +625,8 @@ dependencies = [
 [[package]]
 name = "targa-profile"
 version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a8aef29c2d1a24ab32d1f4883e0cd094daf700b82774f59c056effe10790db61"
 dependencies = [
  "serde",
  "targa-contacts",
