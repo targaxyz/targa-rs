@@ -9,8 +9,27 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  # Default features on stable and on the oldest supported Rust (1.71).
+  # `features: false` because `--all-features` turns on targa's `qr`
+  # feature, which needs Rust 1.85.1; the job below covers it.
   ci:
     uses: targaxyz/.github/.github/workflows/rust-ci.yml@main
     with:
       msrv: "1.71"
-      features: true
+      features: false
+  # Every feature, `qr` included: stable and Rust 1.85.1 (the MSRV of targa-qr).
+  all-features:
+    name: all features, ${{ matrix.toolchain }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        toolchain: [stable, "1.85.1"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ matrix.toolchain }}
+          components: clippy
+      - run: cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
+      - run: cargo test --locked --workspace --all-features

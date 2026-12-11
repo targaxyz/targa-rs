@@ -6,3 +6,7 @@
 __pycache__/
 *.pyc
 .DS_Store
+/crates/*/fuzz/target/
+/crates/*/fuzz/corpus/
+/crates/*/fuzz/artifacts/
+/crates/*/fuzz/Cargo.lock

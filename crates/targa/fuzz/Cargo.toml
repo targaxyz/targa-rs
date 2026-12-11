@@ -1,0 +1,27 @@
+[package]
+name = "targa-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+arbitrary = { version = "1", features = ["derive"] }
+libfuzzer-sys = "0.4"
+targa = { path = ".." }
+
+[[bin]]
+name = "scan"
+path = "fuzz_targets/scan.rs"
+test = false
+doc = false
+bench = false
+
+# Not part of the workspace: built only by `cargo fuzz`.
+[workspace]
+
+[patch.crates-io]
+targa-finding = { path = "../../targa-finding" }
+targa-profile = { path = "../../../../targa-profile-rs" }

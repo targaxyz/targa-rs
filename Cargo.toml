@@ -9,3 +9,16 @@ license = "MIT"
 repository = "https://github.com/targaxyz/targa-rs"
 homepage = "https://targa.dev/developers"
 authors = ["Targa"]
+
+# The tests replay long inputs; optimized, they take seconds. Overflow
+# checks and debug assertions stay on.
+[profile.test]
+opt-level = 2
+
+[patch.crates-io]
+# The tools on crates.io depend on targa-finding 0.1; build them against the
+# copy in this workspace so that there is one Finding type.
+targa-finding = { path = "crates/targa-finding" }
+# Until targa-profile 0.1 is on crates.io: the sibling checkout. Remove this
+# line once it is published.
+targa-profile = { path = "../targa-profile-rs" }
