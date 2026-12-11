@@ -51,12 +51,12 @@ targa = { version = "0.1", default-features = false, features = ["contacts", "li
 use targa::{scan, scan_with, scan_profile, Kind, Profile, Protected, Risk, ScanOptions};
 
 // A message: every finding, each with its place in the text.
-let text = "Ｆｒｅｅ crypto 💰 join t . mе/fx_mike or call nine one two 555 0100";
+let text = "Ｆｒｅｅ crypto 💰 join t . mе/fx_mike_demo or call nine one two 555 0100";
 for finding in scan(text) {
     println!("{} {} {:?} at {:?}", finding.kind, finding.label, finding.value, finding.span.unwrap().slice(text));
 }
 let found = scan(text);
-assert!(found.iter().any(|f| f.kind == Kind::Link && f.value == "https://t.me/fx_mike"));
+assert!(found.iter().any(|f| f.kind == Kind::Link && f.value == "https://t.me/fx_mike_demo"));
 assert!(found.iter().any(|f| f.label == "phone" && f.value == "9125550100"));
 
 // Your support team, protected against copies.

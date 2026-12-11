@@ -290,7 +290,7 @@ impl Finding {
     ///
     /// ```
     /// use targa_finding::{Finding, Kind};
-    /// let f = Finding::new(Kind::Contact, "email", "a@b.co").because("spelled_out", "at and dot written as words");
+    /// let f = Finding::new(Kind::Contact, "email", "a@example.com").because("spelled_out", "at and dot written as words");
     /// assert!(f.has_reason("spelled_out"));
     /// ```
     pub fn has_reason(&self, code: &str) -> bool {

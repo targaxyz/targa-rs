@@ -24,7 +24,7 @@ fn long_inputs_are_fast() {
         "@binance_",
         "t.me/a ",
         "a.co ",
-        "a@b.co ",
+        "a@example.com ",
         "f r e e ",
         "fr\u{200b}ee ",
         "ｆｒｅｅ ",

@@ -18,7 +18,7 @@
 //! # #[cfg(all(feature = "unmask", feature = "contacts", feature = "links"))] {
 //! use targa::{scan, Kind};
 //!
-//! let text = "Ｆ Ｒ Ｅ Ｅ crypto, write me on ｗｈａｔｓａｐｐ +1 912 555 0100 or t . me/fx_mike";
+//! let text = "Ｆ Ｒ Ｅ Ｅ crypto, write me on ｗｈａｔｓａｐｐ +1 912 555 0100 or t . me/fx_mike_demo";
 //! let found = scan(text);
 //! let kinds: Vec<Kind> = found.iter().map(|f| f.kind).collect();
 //! assert!(kinds.contains(&Kind::Disguise) && kinds.contains(&Kind::Contact) && kinds.contains(&Kind::Link));

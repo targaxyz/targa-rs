@@ -266,12 +266,12 @@ pub fn scan(text: &str) -> Vec<Finding> {
 /// use targa::{scan_with, Kind, ScanOptions};
 ///
 /// // A Cyrillic "е" in "mе" hides the link from the link finder.
-/// let text = "join t . mе/fx_mike now";
+/// let text = "join t . mе/fx_mike_demo now";
 /// let found = scan_with(text, &ScanOptions::default());
 /// let link = found.iter().find(|f| f.kind == Kind::Link).unwrap();
-/// assert_eq!(link.value, "https://t.me/fx_mike");
+/// assert_eq!(link.value, "https://t.me/fx_mike_demo");
 /// assert!(link.has_reason("found_after_unmasking"));
-/// assert_eq!(link.span.unwrap().slice(text), Some("t . mе/fx_mike"));
+/// assert_eq!(link.span.unwrap().slice(text), Some("t . mе/fx_mike_demo"));
 /// assert!(found.iter().any(|f| f.kind == Kind::Disguise && f.label == "mixed_script"));
 /// # }
 /// ```
