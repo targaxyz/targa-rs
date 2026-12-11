@@ -6,6 +6,14 @@ All notable changes to this crate are documented here. The format is based on
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-11
+
+### Changed
+
+- Examples, docs and tests use only fictional contacts: example domains,
+  sample mailboxes, demo handles and fictional phone ranges. No change to the
+  library.
+
 ## [0.1.0] - 2026-12-11
 
 ### Added
@@ -23,5 +31,6 @@ All notable changes to this crate are documented here. The format is based on
 - `scan_profile(&Profile, &ScanOptions)`, over targa-profile.
 - `serde` feature, passed through to every tool.
 
-[Unreleased]: https://github.com/targaxyz/targa-rs/compare/targa-v0.1.0...HEAD
+[Unreleased]: https://github.com/targaxyz/targa-rs/compare/targa-v0.1.1...HEAD
+[0.1.1]: https://github.com/targaxyz/targa-rs/compare/targa-v0.1.0...targa-v0.1.1
 [0.1.0]: https://github.com/targaxyz/targa-rs/releases/tag/targa-v0.1.0

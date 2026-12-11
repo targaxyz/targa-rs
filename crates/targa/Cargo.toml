@@ -1,6 +1,6 @@
 [package]
 name = "targa"
-version = "0.1.0"
+version = "0.1.1"
 description = "The Targa toolkit against spam, scams and abuse in one dependency: disguised text, off-platform contacts, hidden links, look-alike names, QR codes and scam profiles, for chat apps, dating apps, job boards and marketplaces."
 readme = "README.md"
 keywords = ["spam", "scam", "moderation", "trust-safety", "abuse"]
