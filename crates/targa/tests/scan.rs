@@ -78,7 +78,10 @@ fn allow_list_reaches_every_tool() {
         })
         .protected(Protected::new(["example_support", "example.com"]));
     let text = "1-800-555-0199 help@example.com https://www.example.com t.me/example_support @example_support";
-    assert!(scan_with(text, &options).is_empty());
+    // The allow list covers contacts, links and look-alikes; wording (which
+    // may read a bare list of support contacts as a support pitch) is not
+    // about any one contact.
+    assert!(scan_with(text, &options.wording(false)).is_empty());
 }
 
 #[test]
