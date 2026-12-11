@@ -11,7 +11,8 @@ use targa::{scan, scan_with, AllowList, Confidence, Kind, Protected, ScanOptions
 
 #[test]
 fn spans_sorted_and_inside_the_text() {
-    let text = "Ｆｒｅｅ coins! write to sampleuser (at) gmail (dot) com, call nine one two 555 0100, \
+    let text =
+        "Ｆｒｅｅ coins! write to sampleuser (at) gmail (dot) com, call nine one two 555 0100, \
                 or join chat . whatsapp . com/AbC123 — @binance_supp0rt";
     let options = ScanOptions::new().protected(Protected::new(["binance"]));
     let found = scan_with(text, &options);
