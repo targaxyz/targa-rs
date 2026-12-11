@@ -1,0 +1,26 @@
+[package]
+name = "targa-finding"
+version = "0.1.0"
+description = "The one result type shared by the Targa tools against spam, scams and abuse: what was found, where, how sure, and why."
+readme = "README.md"
+keywords = ["spam", "moderation", "trust-safety", "scam", "abuse"]
+categories = ["text-processing", "no-std"]
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+
+[features]
+default = []
+serde = ["dep:serde"]
+
+[dependencies]
+serde = { version = "1", default-features = false, features = ["derive", "alloc"], optional = true }
+
+[dev-dependencies]
+serde_json = "1"
+
+[package.metadata.docs.rs]
+all-features = true
